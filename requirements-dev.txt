@@ -1,0 +1,8 @@
+# Include application dependencies
+-r requirements.txt
+
+# Automated testing framework
+pytest==9.2.0
+
+# HTTP client for FastAPI and Starlette endpoint testing
+httpx2==2.18.4
