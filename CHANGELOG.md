@@ -2,9 +2,11 @@
 
 All notable changes to Nectarine are documented in this file.
 
-The project follows Semantic Versioning.
+This project follows Semantic Versioning.
 
 ## [Unreleased]
+
+## [0.1.0] - 2026-12-29
 
 ### Added
 

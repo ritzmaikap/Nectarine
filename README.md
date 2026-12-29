@@ -10,7 +10,9 @@ models and personalised learning recommendations.
 
 ## Development Status
 
-Current milestone: v0.1.0 — FastAPI Foundation
+Current version: v0.1.0
+
+Next milestone: v0.2.0 — Gemini LLM Integration
 
 ## Implemented Features
 
