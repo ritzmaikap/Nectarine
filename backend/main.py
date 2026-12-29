@@ -1,0 +1,67 @@
+"""
+Nectarine API - Application Entry Point.
+
+Initialises the FastAPI application and provides endpoints
+for application information and service health monitoring.
+"""
+
+from fastapi import FastAPI, status
+
+
+# Application metadata displayed in the OpenAPI documentation.
+app = FastAPI(
+    title="Nectarine API",
+    description=(
+        "Backend services for the Nectarine learning platform, "
+        "including conversational AI, personalised learning "
+        "and career guidance."
+    ),
+    version="0.1.0",
+    docs_url="/docs",
+    redoc_url="/redoc",
+)
+
+
+@app.get(
+    "/",
+    tags=["General"],
+    summary="Get application information",
+    status_code=status.HTTP_200_OK,
+)
+def root() -> dict[str, str]:
+    """
+    Return basic information about the Nectarine API.
+
+    Returns:
+        A dictionary containing the application name,
+        current version and operational status.
+    """
+
+    return {
+        "application": app.title,
+        "version": app.version,
+        "status": "running",
+    }
+
+
+@app.get(
+    "/api/health",
+    tags=["Health"],
+    summary="Check application health",
+    status_code=status.HTTP_200_OK,
+)
+def health_check() -> dict[str, str]:
+    """
+    Check whether the API is running and responding to requests.
+
+    Returns:
+        A dictionary containing the service health
+        status and service name.
+    """
+
+    # This lightweight check excludes external dependencies
+    # so it can independently verify API availability.
+    return {
+        "status": "healthy",
+        "service": "Nectarine Backend",
+    }
