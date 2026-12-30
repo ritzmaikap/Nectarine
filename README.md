@@ -10,9 +10,9 @@ models and personalised learning recommendations.
 
 ## Development Status
 
-Current version: v0.1.0
+Current version: v0.2.0
 
-Next milestone: v0.2.0 — Gemini LLM Integration
+Next milestone: v0.3.0 — Google Dialogflow Integration
 
 ## Implemented Features
 
@@ -21,6 +21,9 @@ Next milestone: v0.2.0 — Gemini LLM Integration
 - Application health monitoring
 - Interactive Swagger UI documentation
 - Automated API endpoint testing
+- Gemini-powered conversational AI assistant (Eureka).
+- Chatbot REST API with input validation and error handling.
+- Mock-based automated API testing.
 
 ## Planned Features
 
@@ -46,7 +49,7 @@ Next milestone: v0.2.0 — Gemini LLM Integration
 | Database | SQLite | Planned |
 | ORM | SQLAlchemy | Planned |
 | Conversational AI | Google Dialogflow | Planned |
-| Generative AI | Google Gemini | Planned |
+| Generative AI | Google Gemini | Implemented |
 
 ## Project Structure
 
@@ -100,6 +103,25 @@ conda activate nectarine
 python -m pip install -r requirements-dev.txt
 ```
 
+### Environment Configuration
+
+Create a local environment configuration file if one does not already exist.
+
+```bash
+cp -n .env.example .env
+```
+
+Configure the following environment variables:
+
+```env
+GEMINI_API_KEY=your_api_key
+GEMINI_MODEL=gemini-3.1-flash-lite
+```
+
+Obtain an API key from Google AI Studio.
+
+Keep API credentials private and exclude `.env` from version control.
+
 ### Start the application
 
 ```bash
@@ -120,6 +142,7 @@ python -m uvicorn backend.main:app --reload
 |---|---|---|
 | GET | `/` | Retrieve application metadata |
 | GET | `/api/health` | Check application health |
+| POST | `/api/chat` | Generate a conversational response using Eureka |
 
 ## Running Tests
 
