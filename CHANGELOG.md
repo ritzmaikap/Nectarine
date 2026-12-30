@@ -6,6 +6,19 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
+### Added
+
+- Google Gemini LLM integration using the Google Gen AI SDK.
+- Eureka conversational assistant with customised system instructions.
+- Centralised environment-based configuration.
+- Chatbot orchestration service.
+- POST /api/chat endpoint.
+- Pydantic request and response validation.
+- Error handling for unavailable AI services.
+- Mock-based automated chatbot API tests.
+
 ## [0.1.0] - 2026-12-29
 
 ### Added

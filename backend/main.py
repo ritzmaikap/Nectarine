@@ -6,7 +6,7 @@ for application information and service health monitoring.
 """
 
 from fastapi import FastAPI, status
-
+from backend.routes.chatbot import router as chatbot_router
 
 # Application metadata displayed in the OpenAPI documentation.
 app = FastAPI(
@@ -16,11 +16,13 @@ app = FastAPI(
         "including conversational AI, personalised learning "
         "and career guidance."
     ),
-    version="0.1.0",
+    version="0.2.0",
     docs_url="/docs",
     redoc_url="/redoc",
 )
 
+# Register Eureka's conversational API endpoints.
+app.include_router(chatbot_router)
 
 @app.get(
     "/",

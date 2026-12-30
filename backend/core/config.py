@@ -1,0 +1,27 @@
+"""
+Centralised application configuration for Nectarine.
+
+Loads environment variables required by external services
+and application components.
+"""
+
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+
+# Resolve the project root independently of the working directory.
+BASE_DIR = Path(__file__).resolve().parents[2]
+
+# Load local environment variables without overriding existing ones.
+load_dotenv(BASE_DIR / ".env")
+
+
+# Google Gemini configuration.
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+
+GEMINI_MODEL = os.getenv(
+    "GEMINI_MODEL",
+    "gemini-3.1-flash-lite",
+)
