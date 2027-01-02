@@ -10,9 +10,9 @@ models and personalised learning recommendations.
 
 ## Development Status
 
-Current version: v0.4.0
+Current version: v0.5.0
 
-Next milestone: v0.5.0 — Database and User Authentication
+Next milestone: v0.6.0 — AI-Powered Personalisation
 
 ## Implemented Features
 
@@ -158,6 +158,10 @@ python -m uvicorn backend.main:app --reload
 | GET | `/` | Retrieve application metadata |
 | GET | `/api/health` | Check application health |
 | POST | `/api/chat` | Generate a conversational response using Eureka |
+| POST | /api/auth/register | Register a new user |
+| POST | /api/auth/login | Authenticate a user |
+| GET | /api/auth/me | Retrieve authenticated user details |
+| POST | /api/auth/logout | Invalidate the current session |
 
 ## Running Tests
 

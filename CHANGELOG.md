@@ -6,6 +6,21 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.5.0] - 2027-01-02
+
+### Added
+
+- SQLite database integration for persistent user storage.
+- User registration and login through interactive modals.
+- Argon2id password hashing.
+- Database-backed authentication sessions with eight-hour expiry.
+- HTTP-only session cookies.
+- Duplicate email validation.
+- Personalised greetings using preferred names.
+- Server-side logout and session invalidation.
+- Conversation isolation between guests and authenticated users.
+- Automated authentication and session lifecycle tests.
+
 ## [0.4.0] - 2027-01-02
 
 ### Added

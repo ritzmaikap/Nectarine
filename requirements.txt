@@ -30,3 +30,6 @@ google-genai==3.12.0
 google-auth==2.63.7
 # HTTP communication with Dialogflow REST API
 requests==2.34.2
+
+# Argon2id PHC encoding and verification
+cryptography>=45.0.0

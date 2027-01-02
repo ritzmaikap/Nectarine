@@ -176,5 +176,4 @@ chat.onsubmit = event => {
   composer.focus()
 }
 document.getElementById('clearChat').onclick = () => restore('DELETE')
-dash()
-restore()
+boot()
