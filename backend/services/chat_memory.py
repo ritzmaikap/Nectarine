@@ -9,6 +9,8 @@ from uuid import uuid4
 
 from fastapi import HTTPException, Request, Response
 
+from backend.core.security import chat_owner
+
 COOKIE = "nectarine_chat"
 TTL = 1800
 LIMIT = 128
@@ -16,6 +18,7 @@ LIMIT = 128
 
 @dataclass
 class Conversation:
+    owner: str = "guest"
     # Dialogflow only receives this separate identifier, never the cookie.
     dialogflow_id: str = field(default_factory=lambda: uuid4().hex)
     turns: deque = field(default_factory=lambda: deque(maxlen=6))
@@ -41,18 +44,21 @@ _guard = Lock()
 def get_chat(request: Request, response: Response, reset: bool = False) -> Conversation:
     """Issue a random server-owned guest ID and refresh its idle timeout."""
     token = request.cookies.get(COOKIE, "")
+    owner = chat_owner(request)
     with _guard:
         now = monotonic()
         for key in list(_store):
             if now - _store[key].touched >= TTL:
                 del _store[key]
+        if token in _store and _store[token].owner != owner:
+            token = ""
         if reset:
             _store.pop(token, None)
         if token not in _store:
             if len(_store) >= LIMIT:
                 _store.popitem(last=False)
             token = uuid4().hex
-            _store[token] = Conversation()
+            _store[token] = Conversation(owner=owner)
         item = _store[token]
         item.touched = now
         _store.move_to_end(token)
@@ -61,6 +67,16 @@ def get_chat(request: Request, response: Response, reset: bool = False) -> Conve
     response.set_cookie(COOKIE, token, max_age=TTL, httponly=True,
                         secure=request.url.scheme == "https", samesite="strict", path="/api")
     return item
+
+
+def discard_chat(request: Request, response: Response) -> None:
+    """Detach guest and account histories at every identity change."""
+    key = request.cookies.get(COOKIE, "")
+    owner = chat_owner(request)
+    with _guard:
+        if key in _store and _store[key].owner == owner:
+            del _store[key]
+    response.delete_cookie(COOKIE, path="/api", httponly=True, samesite="strict")
 
 
 def check_origin(request: Request) -> None:
