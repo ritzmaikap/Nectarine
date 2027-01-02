@@ -20,6 +20,12 @@ CREATE TABLE IF NOT EXISTS sessions (
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     expires_at INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS learner_profiles (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    answers TEXT NOT NULL,
+    plan TEXT NOT NULL,
+    use_ai INTEGER NOT NULL DEFAULT 0
+);
 CREATE INDEX IF NOT EXISTS session_expiry ON sessions(expires_at);
 """
 
