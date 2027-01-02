@@ -10,9 +10,9 @@ models and personalised learning recommendations.
 
 ## Development Status
 
-Current version: v0.3.0
+Current version: v0.4.0
 
-Next milestone: v0.4.0 — Frontend and Eureka chat integration
+Next milestone: v0.5.0 — Database and User Authentication
 
 ## Implemented Features
 
@@ -29,6 +29,13 @@ Next milestone: v0.4.0 — Frontend and Eureka chat integration
 - Confidence-based intent validation.
 - Automated Dialogflow intent configuration.
 - Gemini fallback for general and technical enquiries.
+- Responsive educational dashboard.
+- Interactive Eureka chatbot with animated transitions.
+- Frontend integration with FastAPI REST endpoints.
+- Session-based conversational memory.
+- Guest conversation isolation using HTTP-only cookies.
+- Chat history restoration and conversation reset.
+- Context-aware, concise educational responses.
 
 ## Planned Features
 
@@ -140,6 +147,9 @@ python -m uvicorn backend.main:app --reload
 | Application | http://127.0.0.1:8000 |
 | Swagger UI | http://127.0.0.1:8000/docs |
 | ReDoc | http://127.0.0.1:8000/redoc |
+| GET | `/app/` | Access the Nectarine dashboard |
+| GET | `/api/chat/history` | Retrieve recent conversation history |
+| DELETE | `/api/chat/history` | Reset the current conversation |
 
 ## Available API Endpoints
 
