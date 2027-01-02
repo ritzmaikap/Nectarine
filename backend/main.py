@@ -9,6 +9,7 @@ from pathlib import Path
 
 from fastapi.staticfiles import StaticFiles
 from fastapi import FastAPI, status
+from backend.routes.profile import router as profile_router
 from backend.routes.auth import router as auth_router
 from backend.routes.chatbot import router as chatbot_router
 import logging
@@ -27,7 +28,7 @@ app = FastAPI(
         "including conversational AI, personalised learning "
         "and career guidance."
     ),
-    version="0.5.0",
+    version="0.6.0",
     docs_url="/docs",
     redoc_url="/redoc",
 )
@@ -35,6 +36,7 @@ app = FastAPI(
 # Register Eureka's conversational API endpoints.
 app.include_router(chatbot_router)
 app.include_router(auth_router)
+app.include_router(profile_router)
 
 # Limit static serving to frontend files. Never expose the repository root.
 FRONTEND = Path(__file__).resolve().parents[1] / "frontend"

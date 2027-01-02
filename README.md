@@ -10,9 +10,7 @@ models and personalised learning recommendations.
 
 ## Development Status
 
-Current version: v0.5.0
-
-Next milestone: v0.6.0 — AI-Powered Personalisation
+Current version: v0.6.0
 
 ## Implemented Features
 
@@ -36,6 +34,16 @@ Next milestone: v0.6.0 — AI-Powered Personalisation
 - Guest conversation isolation using HTTP-only cookies.
 - Chat history restoration and conversation reset.
 - Context-aware, concise educational responses.
+### Personalised Learner Onboarding
+
+- Conversational onboarding powered by Eureka.
+- Collection of learner interests, strengths, technical skills and career goals.
+- Gemini-powered analysis of individual strengths and transferable skills.
+- Personalised career recommendations with suggested learning pathways.
+- Persistent learner insights across authenticated sessions.
+- Profile editing with automatic regeneration of personalised guidance.
+- Context-aware chatbot responses based on learner profiles.
+- Local guidance fallback when AI services are unavailable.
 
 ## Planned Features
 

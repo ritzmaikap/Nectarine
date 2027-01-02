@@ -10,6 +10,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from backend.services.chat_memory import check_origin, get_chat
 
 from backend.schemas.chatbot import ChatRequest, ChatResponse
+from backend.routes.profile import learner_context
 from backend.services.chatbot_service import process_message
 
 
@@ -44,6 +45,8 @@ def chat(payload: ChatRequest, request: Request, response: Response) -> ChatResp
     session = get_chat(request, response)
     with session.lock:
         try:
+            # Refresh approved fields for every question, including after profile changes.
+            session.learner = learner_context(request) if session.owner != "guest" else None
             reply = process_message(payload.message, session=session)
             result = ChatResponse(response=reply)
         except RuntimeError as exc:

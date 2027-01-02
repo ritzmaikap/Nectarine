@@ -107,8 +107,10 @@ accountDialog.onclose = () => accountDialog.replaceChildren()
 async function boot() {
   try {
     account = await accountRequest('me')
+    await loadLearner()
     dash()
     await restore()
+    if (account && learner && !learner.plan) beginProfile()
   } catch {
     main.textContent = 'Nectarine could not load. Check the FastAPI server and refresh.'
   }

@@ -6,6 +6,30 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.6.0] - Personalised Learner Onboarding and AI Career Guidance
+
+### Added
+
+- Conversational onboarding experience for newly registered learners.
+- Persistent learner profiles using SQLite.
+- Gemini-powered strengths analysis and career recommendations.
+- Personalised dashboard with saved learner insights.
+- Profile management API endpoints.
+- Profile-aware conversational context for Eureka.
+- Automated tests for profile management and insight persistence.
+
+### Changed
+
+- Authentication flow to support personalised onboarding.
+- Dashboard rendering for new and returning learners.
+- Chat session management to incorporate learner context.
+
+### Fixed
+
+- Personalised insights disappearing after subsequent logins.
+- Unnecessary regeneration of unchanged learner insights.
+- Generic dashboard messages replacing saved career guidance.
+
 ## [0.5.0] - 2027-01-02
 
 ### Added
