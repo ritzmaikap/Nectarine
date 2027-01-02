@@ -7,6 +7,13 @@ for application information and service health monitoring.
 
 from fastapi import FastAPI, status
 from backend.routes.chatbot import router as chatbot_router
+import logging
+
+# Log application events for local development and debugging.
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+)
 
 # Application metadata displayed in the OpenAPI documentation.
 app = FastAPI(
@@ -16,7 +23,7 @@ app = FastAPI(
         "including conversational AI, personalised learning "
         "and career guidance."
     ),
-    version="0.2.0",
+    version="0.3.0",
     docs_url="/docs",
     redoc_url="/redoc",
 )
