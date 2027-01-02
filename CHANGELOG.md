@@ -6,6 +6,18 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.3.0] - 2027-01-02
+
+### Added
+
+- Google Dialogflow ES integration with authenticated API requests.
+- Eight custom conversational intents and 48 training phrases.
+- Automated intent configuration script.
+- Confidence-based chatbot response routing.
+- Gemini fallback for unrecognised and low-confidence intents.
+- Provider selection logging.
+- Automated hybrid routing and regression tests.
+
 ## [0.2.0] - 2026-12-30
 
 ### Added

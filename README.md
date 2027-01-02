@@ -10,9 +10,9 @@ models and personalised learning recommendations.
 
 ## Development Status
 
-Current version: v0.2.0
+Current version: v0.3.0
 
-Next milestone: v0.3.0 — Google Dialogflow Integration
+Next milestone: v0.4.0 — Frontend and Eureka chat integration
 
 ## Implemented Features
 
@@ -24,6 +24,11 @@ Next milestone: v0.3.0 — Google Dialogflow Integration
 - Gemini-powered conversational AI assistant (Eureka).
 - Chatbot REST API with input validation and error handling.
 - Mock-based automated API testing.
+- Google Dialogflow ES integration.
+- Hybrid intent-based and generative AI response routing.
+- Confidence-based intent validation.
+- Automated Dialogflow intent configuration.
+- Gemini fallback for general and technical enquiries.
 
 ## Planned Features
 
@@ -48,7 +53,7 @@ Next milestone: v0.3.0 — Google Dialogflow Integration
 | Frontend | HTML, CSS, JavaScript | Planned |
 | Database | SQLite | Planned |
 | ORM | SQLAlchemy | Planned |
-| Conversational AI | Google Dialogflow | Planned |
+| Conversational AI | Google Dialogflow | Implemented |
 | Generative AI | Google Gemini | Implemented |
 
 ## Project Structure
