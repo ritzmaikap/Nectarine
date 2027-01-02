@@ -5,7 +5,9 @@ Handles incoming chatbot requests, response formatting
 and application-level error handling.
 """
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, Request, Response
+
+from backend.services.chat_memory import check_origin, get_chat
 
 from backend.schemas.chatbot import ChatRequest, ChatResponse
 from backend.services.chatbot_service import process_message
@@ -18,33 +20,40 @@ router = APIRouter(
 )
 
 
-@router.post(
-    "/chat",
-    response_model=ChatResponse,
-    status_code=status.HTTP_200_OK,
-    summary="Send a message to Eureka",
-    responses={
-        503: {
-            "description": "AI service temporarily unavailable."
-        },
-    },
-)
-def chat(request: ChatRequest) -> ChatResponse:
-    """
-    Send a user message to Eureka and return its response.
+@router.get("/chat/history", summary="Restore the current guest conversation")
+def read_history(request: Request, response: Response) -> dict:
+    """Restore up to six recent turns after a refresh."""
+    check_origin(request)
+    session = get_chat(request, response)
+    with session.lock:
+        return {"turns": list(session.turns)}
 
-    The request is validated before being forwarded
-    to the chatbot orchestration service.
-    """
 
-    try:
-        response = process_message(request.message)
+@router.delete("/chat/history", summary="Start a new conversation")
+def reset_history(request: Request, response: Response) -> dict:
+    """Discard server history and rotate both guest and Dialogflow IDs."""
+    check_origin(request)
+    get_chat(request, response, reset=True)
+    return {"turns": []}
 
-        return ChatResponse(response=response)
 
-    except RuntimeError as exc:
-        # Avoid exposing internal service details to API clients.
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Eureka is temporarily unavailable. Please try again later.",
-        ) from exc
+@router.post("/chat", response_model=ChatResponse, summary="Send a message to Eureka")
+def chat(payload: ChatRequest, request: Request, response: Response) -> ChatResponse:
+    """Keep the v0.3 response contract and serialise turns within one session."""
+    check_origin(request)
+    session = get_chat(request, response)
+    with session.lock:
+        try:
+            reply = process_message(payload.message, session=session)
+            result = ChatResponse(response=reply)
+        except RuntimeError as exc:
+            # Preserve the existing API error response contract.
+            raise HTTPException(
+                status_code=503,
+                detail=(
+                    "Eureka is temporarily unavailable. "
+                    "Please try again later."
+                ),
+            ) from exc
+        session.turns.append((payload.message, reply))
+        return result

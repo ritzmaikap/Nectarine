@@ -7,6 +7,8 @@ generative questions to Google Gemini.
 
 import logging
 
+from backend.services.chat_memory import Conversation
+
 from backend.services.dialogflow_service import detect_intent
 from backend.services.gemini_service import generate_response
 
@@ -30,7 +32,7 @@ PLATFORM_INTENTS = {
 CONFIDENCE_THRESHOLD = 0.70
 
 
-def process_message(message: str) -> str:
+def process_message(message: str, session: Conversation | None = None) -> str:
     """
     Select the appropriate response provider for a user message.
 
@@ -39,7 +41,9 @@ def process_message(message: str) -> str:
     are delegated to Gemini.
     """
 
-    result = detect_intent(message)
+    # Only the current message goes through intent classification.
+    result = (detect_intent(message, session_id=session.dialogflow_id)
+              if session else detect_intent(message))
 
     intent = result.get("intent", "")
     response = result.get("response", "")
@@ -68,4 +72,4 @@ def process_message(message: str) -> str:
         intent or "Unclassified",
     )
 
-    return generate_response(message)
+    return generate_response(session.prompt(message) if session else message)
