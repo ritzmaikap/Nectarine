@@ -21,6 +21,20 @@ client = TestClient(app)
 # Mock the Gemini function where the chatbot service imports it.
 GEMINI_MOCK_PATH = "backend.services.chatbot_service.generate_response"
 
+DIALOGFLOW_MOCK_PATH = (
+    "backend.services.chatbot_service.detect_intent"
+)
+
+
+@pytest.fixture(autouse=True)
+def mock_dialogflow():
+    """
+    Mock Dialogflow by default to prevent external API calls
+    during automated chatbot endpoint testing.
+    """
+
+    with patch(DIALOGFLOW_MOCK_PATH, return_value={}) as mock:
+        yield mock
 
 def test_chatbot_success() -> None:
     """Verify successful chatbot response generation."""

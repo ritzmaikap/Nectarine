@@ -25,3 +25,14 @@ GEMINI_MODEL = os.getenv(
     "GEMINI_MODEL",
     "gemini-3.1-flash-lite",
 )
+
+# Google Dialogflow configuration for intent detection.
+DIALOGFLOW_PROJECT_ID = os.getenv(
+    "DIALOGFLOW_PROJECT_ID", ""
+).strip()
+
+DIALOGFLOW_REGION = os.getenv(
+    "DIALOGFLOW_REGION", "global"
+).strip()
+
+DIALOGFLOW_LANGUAGE_CODE = "en"
