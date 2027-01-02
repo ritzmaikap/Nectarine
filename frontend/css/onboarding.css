@@ -1,0 +1,13 @@
+#intro {width:min(490px,94vw);height:min(630px,92dvh);background:#fffdfa}
+#intro .identity button{margin-left:auto}
+#intro #history{flex:1;min-height:66px;overflow:auto;padding:4px;scrollbar-width:thin}
+#intro .bubble{white-space:pre-wrap;overflow-wrap:anywhere}
+#intro #history .me{background:#302722;color:white}
+#intro small{font-size:12px;margin:5px 0;line-height:1.4}
+#intro #profileError{color:#9b3119;font-size:13px}
+#intro form input,#intro form select{min-width:0;width:100%;font-size:16px}
+#intro button:disabled{opacity:.55;cursor:default}
+#intro .row{gap:2px}
+#intro .link{font-size:13px}
+@media(max-height:540px){#intro[open]{overflow-y:auto}#intro #history{min-height:110px}}
+#intro #notice{margin:4px 0 12px;color:#66554a}
