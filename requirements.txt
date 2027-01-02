@@ -26,3 +26,7 @@ websockets==17.4
 wheel==0.48.0
 # Google Gemini LLM integration
 google-genai==3.12.0
+# Google Cloud authentication
+google-auth==2.63.7
+# HTTP communication with Dialogflow REST API
+requests==2.34.2
