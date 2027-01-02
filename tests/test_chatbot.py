@@ -18,6 +18,21 @@ from backend.main import app
 # Create a test client for the FastAPI application.
 client = TestClient(app)
 
+@pytest.fixture(autouse=True)
+def reset_client_session():
+    """
+    Isolate chatbot sessions between independent tests.
+
+    Clear cookies before and after each test to prevent
+    conversation history from affecting subsequent tests.
+    """
+
+    client.cookies.clear()
+
+    yield
+
+    client.cookies.clear()
+
 # Mock the Gemini function where the chatbot service imports it.
 GEMINI_MOCK_PATH = "backend.services.chatbot_service.generate_response"
 
