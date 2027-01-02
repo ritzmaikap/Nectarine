@@ -1,0 +1,15 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Nectarine • Learning studio</title>
+<link rel="stylesheet" href="/app/css/styles.css"><body>
+<header><strong style="cursor:pointer" onclick="dash()">Nectarine</strong><nav id=tabs></nav><div id=actions></div></header><main></main>
+<aside id=mini hidden aria-label="Chat with Eureka"></aside><button id=launcher aria-label="Open chat with Eureka" aria-controls=mini onclick="openChat()" hidden></button><dialog id=wide aria-label="Expanded chat"></dialog>
+<dialog id=access aria-label="Account"></dialog>
+<dialog id=intro aria-label="Personalise your dashboard"></dialog>
+<div id=park hidden><div id=panel class=preview>
+<div class=identity><span class=signal id=chatIcon></span><div><strong>Chat with Eureka</strong><small id=mode>Nectarine assistant</small></div><button id=expandBtn onclick="toggleChat()">Expand ↗</button></div>
+<div id=feed role=log aria-label="Conversation"></div>
+<div class=chips><button onclick="ask('Where should I start?')">Where should I start?</button> <button onclick="ask('Compare career paths')">Compare paths</button> <button id="clearChat">New chat</button></div>
+<form id=chat class=compose><input required maxlength=2000 placeholder="Ask Eureka a question…" aria-label="Message Eureka"><button aria-label="Send">↑</button></form></div></div>
+
+<script src="/app/js/main.js"></script>
+<script src="/app/js/chatbot.js"></script>
+</body></html>

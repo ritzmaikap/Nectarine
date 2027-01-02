@@ -23,7 +23,7 @@ from backend.core.config import (
 logger = logging.getLogger(__name__)
 
 
-def detect_intent(message: str) -> dict:
+def detect_intent(message: str, session_id: str | None = None) -> dict:
     """
     Detect the user's intent using Dialogflow ES.
 
@@ -44,9 +44,8 @@ def detect_intent(message: str) -> dict:
         logger.warning("Dialogflow project ID is missing.")
         return {}
 
-    # Temporary per-request identifier.
-    # Conversation-level sessions will be introduced in v0.4.0.
-    session_id = str(uuid4())
+    # Standalone calls get a fresh ID.
+    session_id = session_id or str(uuid4())
 
     # Construct the appropriate regional API endpoint.
     if DIALOGFLOW_REGION == "global":

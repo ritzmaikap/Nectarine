@@ -6,6 +6,30 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.4.0] - 2027-01-02
+
+### Added
+
+- Responsive frontend using HTML, CSS and JavaScript.
+- Interactive Eureka chatbot with animated minimisation.
+- Integration between the frontend and FastAPI backend.
+- Session-based conversation memory.
+- Conversation history retrieval and reset endpoints.
+- Automated session isolation and history tests.
+
+### Changed
+
+- Refined Eureka's conversational personality.
+- Improved response length and educational explanations.
+- Introduced conversation-aware Gemini responses.
+- Improved automated test isolation.
+
+### Limitations
+
+- Conversation history is stored in server memory.
+- Sessions expire after 30 minutes of inactivity.
+- Chat history resets when the backend restarts.
+
 ## [0.3.0] - 2027-01-02
 
 ### Added
